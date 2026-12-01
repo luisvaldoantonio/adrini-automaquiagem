@@ -132,17 +132,16 @@
     });
   }
 
-  // Sticky CTA (mobile) + nav hide on scroll down
-  const sticky = $(".sticky-cta"), nav = $(".nav");
-  let lastY = 0;
+  // Sticky CTA (mobile)
+  const sticky = $(".sticky-cta"), offerEl = $("#investimento");
+  let ticking = false;
   const onScroll = () => {
-    const y = window.scrollY;
-    const offer = $("#investimento").getBoundingClientRect();
-    const inOffer = offer.top < innerHeight && offer.bottom > 0;
-    sticky.classList.toggle("is-on", y > innerHeight * 0.9 && !inOffer);
-    nav.classList.toggle("is-hidden", y > 400 && y > lastY + 4);
-    if (y < lastY - 4 || y < 400) nav.classList.remove("is-hidden");
-    lastY = y;
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const o = offerEl.getBoundingClientRect();
+      sticky.classList.toggle("is-on", scrollY > innerHeight * 0.9 && !(o.top < innerHeight && o.bottom > 0));
+      ticking = false;
+    });
   };
   addEventListener("scroll", onScroll, { passive: true });
 
@@ -166,7 +165,7 @@
 
     // tilt
     $$("[data-tilt]").forEach((el) => {
-      const base = el.classList.contains("pillar--up") ? "translateY(-26px) " : "";
+      const base = "";
       el.addEventListener("mousemove", (e) => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
@@ -182,13 +181,6 @@
       card.style.setProperty("--mx", e.clientX - r.left + "px");
       card.style.setProperty("--my", e.clientY - r.top + "px");
     });
-
-    // floaters do hero seguem o mouse
-    const floaters = $$(".floater");
-    $(".hero").addEventListener("mousemove", (e) => {
-      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-      floaters.forEach((f) => { const k = parseFloat(f.dataset.float) / 2; f.style.transform = `translate(${x * k}px,${y * k}px)`; });
-    });
   }
 
   /* ---------- 5. Scroll: Lenis + GSAP ---------- */
@@ -197,8 +189,10 @@
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  const desktop = matchMedia("(min-width: 901px)").matches;
 
-  if (window.Lenis) {
+  if (window.Lenis && desktop) {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
@@ -211,64 +205,42 @@
     }));
   }
 
-  // faixas cruzadas deslizam com o scroll
-  $$("[data-band]").forEach((b) => {
-    gsap.fromTo(b, { xPercent: -4 * b.dataset.band }, { xPercent: 4 * b.dataset.band, ease: "none",
-      scrollTrigger: { trigger: ".bands", start: "top bottom", end: "bottom top", scrub: true } });
-  });
-
   // hero: vídeo afunda levemente ao rolar
   gsap.to(".vsl", { scale: 0.94, yPercent: 6, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-  gsap.to(".hero__title", { yPercent: -30, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "60% top", scrub: true } });
 
-  // parallax genérico
-  $$("[data-parallax]").forEach((el) => {
-    gsap.fromTo(el, { y: -parseFloat(el.dataset.parallax) / 2 }, { y: parseFloat(el.dataset.parallax) / 2, ease: "none",
-      scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
-  });
-  $$("[data-parallax-img]").forEach((img) => {
-    gsap.fromTo(img, { yPercent: -10 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+  // faixa de títulos acompanha o scroll (além do loop contínuo)
+  $$(".marquee--words").forEach((m, i) => {
+    gsap.fromTo(m, { xPercent: i % 2 ? -6 : 6 }, { xPercent: i % 2 ? 6 : -6, ease: "none",
+      scrollTrigger: { trigger: ".words", start: "top bottom", end: "bottom top", scrub: true } });
   });
 
-  // revelação de imagens por clip-path
-  $$("[data-clip]").forEach((el) => {
-    gsap.fromTo(el, { clipPath: "inset(18% 12% 18% 12% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
-      scrollTrigger: { trigger: el, start: "top 95%", end: "top 35%", scrub: true } });
-  });
-
-  // palavras gigantes das seções "folder"
-  $$(".folder__word").forEach((w) => {
-    gsap.fromTo(w, { yPercent: 45, scale: 0.9 }, { yPercent: 0, scale: 1, ease: "none",
-      scrollTrigger: { trigger: w.parentElement, start: "top bottom", end: "top 30%", scrub: true } });
-  });
-
-  // manifesto: palavra por palavra
-  const mt = $("[data-words]");
-  const wrapWords = (node) => {
-    [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((p) => {
-          if (!p) return;
-          if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(p));
-          else { const s = document.createElement("span"); s.className = "w"; s.textContent = p; frag.appendChild(s); }
-        });
-        n.replaceWith(frag);
-      } else wrapWords(n);
+  if (desktop) {
+    // parallax da foto da Adrini
+    $$("[data-parallax-img]").forEach((img) => {
+      gsap.fromTo(img, { yPercent: -10 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
     });
-  };
-  wrapWords(mt);
-  const mtl = gsap.timeline({ scrollTrigger: { trigger: ".manifesto", start: "top top", end: "+=120%", scrub: true, pin: ".manifesto__sticky", pinSpacing: true } });
-  mtl.to($$(".w", mt), { opacity: 1, stagger: 0.1, ease: "none" }, 0);
-  $$("[data-mf]").forEach((f) => mtl.fromTo(f, { y: -f.dataset.mf / 2, scale: 0.85 }, { y: +f.dataset.mf, scale: 1.05, ease: "none", duration: mtl.duration() || 2 }, 0));
 
-  // cards da dor, pilares, bento, includes: leve subida ao entrar (sem intro de página)
-  [".pain__list li", ".pillar", ".bento__item", ".includes li", ".qa", ".stat"].forEach((sel) => {
-    ScrollTrigger.batch(sel, {
-      start: "top 90%", once: true,
-      onEnter: (els) => gsap.from(els, { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out", clearProps: "opacity,y" })
+    // revelação de imagens por clip-path
+    $$("[data-clip]").forEach((el) => {
+      gsap.fromTo(el, { clipPath: "inset(14% 10% 14% 10% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
+        scrollTrigger: { trigger: el, start: "top 95%", end: "top 45%", scrub: true } });
     });
-  });
+
+    // palavras gigantes das seções "folder"
+    $$(".folder__word").forEach((w) => {
+      gsap.fromTo(w, { yPercent: 40 }, { yPercent: 0, ease: "none",
+        scrollTrigger: { trigger: w.parentElement, start: "top bottom", end: "top 30%", scrub: true } });
+    });
+
+    // cards sobem ao entrar: estado inicial aplicado antes, só abaixo da dobra (sem piscar)
+    [".pillar", ".bento__item", ".includes li", ".qa"].forEach((sel) => {
+      const els = $$(sel).filter((e) => e.getBoundingClientRect().top > innerHeight);
+      if (!els.length) return;
+      gsap.set(els, { y: 40, opacity: 0 });
+      ScrollTrigger.batch(els, { start: "top 92%", once: true,
+        onEnter: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: "power3.out", clearProps: "transform,opacity" }) });
+    });
+  }
 
   // contadores
   $$("[data-count]").forEach((el) => {

@@ -14,10 +14,10 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Manrope:wght@400;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="preload" as="image" href="assets/img/adrini.webp">
-  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -57,7 +57,7 @@
   <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 7H6.5A2.5 2.5 0 0 0 4 9.5V13h5v5H4M20 7h-3.5A2.5 2.5 0 0 0 14 9.5V13h5v5h-5" fill="none"/></symbol>
 </svg>
 
-<div class="grain" aria-hidden="true"></div>
+
 <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
 
 <!-- ============ TOPBAR ============ -->
@@ -67,43 +67,13 @@
   </div></div>
 </div>
 
-<!-- ============ NAV ============ -->
-<header class="nav" id="topo">
-  <a class="brand" href="#topo" aria-label="Adrini Paz — início">
-    <span class="brand__name">Adrini Paz</span>
-    <span class="brand__tag">Automaquiagem</span>
-  </a>
-  <nav class="nav__links" aria-label="Seções">
-    <a href="#metodo">Método</a><a href="#conteudo">Conteúdo</a><a href="#adrini">A Adrini</a><a href="#investimento">Investimento</a>
-  </nav>
-  <a class="btn btn--sm btn--light" data-checkout data-magnetic href="#">Quero aprender</a>
-</header>
-
-<main>
+<main id="topo">
 <!-- ============ 1. HERO / VSL ============ -->
 <section class="hero">
   <div class="hero__orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <svg class="floater floater--brush" data-float="-40" viewBox="0 0 120 300" aria-hidden="true">
-    <path d="M60 10c22 0 34 30 30 70-3 24-12 40-30 40s-27-16-30-40C26 40 38 10 60 10z" fill="url(#g-rose)" opacity=".9"/>
-    <rect x="44" y="118" width="32" height="40" rx="4" fill="url(#g-gold)"/>
-    <path d="M48 158h24l-4 132a8 8 0 0 1-16 0z" fill="#2A1F1C" stroke="#D8C3A8" stroke-width="1.5"/>
-  </svg>
-  <svg class="floater floater--lipstick" data-float="60" viewBox="0 0 100 220" aria-hidden="true">
-    <path d="M30 70V40l40-28v58z" fill="#8E3B46"/>
-    <rect x="22" y="70" width="56" height="34" rx="3" fill="url(#g-gold)"/>
-    <rect x="18" y="104" width="64" height="110" rx="6" fill="#2A1F1C" stroke="#D8C3A8" stroke-width="1.5"/>
-  </svg>
-  <svg class="floater floater--compact" data-float="-25" viewBox="0 0 160 160" aria-hidden="true">
-    <circle cx="80" cy="80" r="74" fill="url(#g-gold)"/>
-    <circle cx="80" cy="80" r="60" fill="#E8D8D1"/>
-    <circle cx="80" cy="80" r="46" fill="#D9A79A"/>
-    <path d="M52 64c14-14 40-16 56-4" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>
-  </svg>
-  <svg class="floater floater--spark" data-float="80" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkle"/></svg>
-
   <div class="container hero__inner">
-    <p class="eyebrow eyebrow--light"><svg><use href="#i-sparkle"/></svg> Curso de Automaquiagem · Sua melhor versão</p>
+    <p class="hero__badge"><svg><use href="#i-sparkle"/></svg> Curso de Automaquiagem <i></i> <em>Sua melhor versão</em></p>
     <h1 class="hero__title">Aprenda a se maquiar <em>sozinha</em> e se apaixone pelo <span class="u-line">espelho</span>.</h1>
     <p class="hero__sub">Aperte o play e descubra o passo a passo para uma pele impecável e cores a seu favor.</p>
 
@@ -139,25 +109,25 @@
   </div>
 </section>
 
-<!-- ============ 2. FAIXAS CRUZADAS ============ -->
-<section class="bands" aria-label="Destaques">
-  <div class="band band--rose" data-band="1"><div class="marquee"><div class="marquee__track">
-    <span>Pele impecável</span><i>✦</i><span>Cores a seu favor</span><i>✦</i><span>Autonomia</span><i>✦</i><span>Sua melhor versão</span><i>✦</i>
-  </div></div></div>
-  <div class="band band--dark" data-band="-1"><div class="marquee marquee--rev"><div class="marquee__track">
-    <span>Sem depender de ninguém</span><i>✦</i><span>Do básico ao glam</span><i>✦</i><span>Com as suas mãos</span><i>✦</i><span>No seu espelho</span><i>✦</i>
-  </div></div></div>
+<!-- ============ 2. FAIXA DE TÍTULOS ============ -->
+<section class="words" aria-label="Destaques">
+  <div class="marquee marquee--words"><div class="marquee__track">
+    <span class="w-f">Pele impecável</span><svg><use href="#i-sparkle"/></svg><span class="w-o">Cores a seu favor</span><svg><use href="#i-sparkle"/></svg><span class="w-f">Autonomia</span><svg><use href="#i-sparkle"/></svg><span class="w-o">Sua melhor versão</span><svg><use href="#i-sparkle"/></svg>
+  </div></div>
+  <div class="marquee marquee--words marquee--rev"><div class="marquee__track">
+    <span class="w-o">Sem depender de ninguém</span><svg><use href="#i-sparkle"/></svg><span class="w-f">Do básico ao glam</span><svg><use href="#i-sparkle"/></svg><span class="w-o">Com as suas mãos</span><svg><use href="#i-sparkle"/></svg><span class="w-f">No seu espelho</span><svg><use href="#i-sparkle"/></svg>
+  </div></div>
 </section>
 
 <!-- ============ 3. DOR ============ -->
 <section class="pain">
   <div class="container pain__grid">
     <div class="pain__visual">
-      <figure class="pain__img" data-clip>
-        <img src="assets/img/mascara.webp" alt="Mulher gravando um tutorial de maquiagem com o celular" loading="lazy">
+      <figure class="pain__img">
+        <img src="assets/img/mascara.webp" alt="Mulher gravando um tutorial de maquiagem com o celular" width="900" height="1350">
       </figure>
-      <figure class="pain__img pain__img--sm" data-parallax="-60">
-        <img src="assets/img/drawer.webp" alt="Muitos produtos de maquiagem sobre a mesa" loading="lazy">
+      <figure class="pain__img pain__img--sm">
+        <img src="assets/img/drawer.webp" alt="Muitos produtos de maquiagem sobre a mesa" width="900" height="600">
       </figure>
       <div class="badge-rotate badge-rotate--pain" aria-hidden="true">
         <svg viewBox="0 0 200 200"><defs><path id="circ2" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
@@ -183,18 +153,6 @@
         <p class="pain__msg">Marque o que você sente <b class="pain__count">0/5</b></p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ 4. MANIFESTO ============ -->
-<section class="manifesto" aria-label="Manifesto">
-  <div class="manifesto__sticky">
-    <div class="manifesto__orbs" aria-hidden="true"><span></span><span></span><span></span></div>
-    <figure class="mf-img mf-img--1" data-mf="-160"><img src="assets/img/eyeshadow.webp" alt=""></figure>
-    <figure class="mf-img mf-img--2" data-mf="140"><img src="assets/img/brushes.webp" alt=""></figure>
-    <figure class="mf-img mf-img--3" data-mf="-120"><img src="assets/img/lips.webp" alt=""></figure>
-    <figure class="mf-img mf-img--4" data-mf="180"><img src="assets/img/powder-coral.webp" alt=""></figure>
-    <p class="manifesto__text" data-words>O problema nunca foi o seu rosto. Faltava alguém te mostrar o <em>caminho</em>, um passo de cada vez, com as <em>suas mãos.</em></p>
   </div>
 </section>
 
@@ -406,6 +364,25 @@
         <p class="secure"><svg><use href="#i-lock"/></svg> Compra 100% segura pela Kiwify</p>
       </div>
     </div>
+
+    <!-- Garantia -->
+    <div class="guarantee">
+      <div class="seal" aria-hidden="true">
+        <svg class="seal__ring" viewBox="0 0 200 200"><defs><path id="circ4" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+          <text textLength="510" lengthAdjust="spacing"><textPath href="#circ4">GARANTIA INCONDICIONAL ✦ RISCO ZERO ✦ </textPath></text></svg>
+        <div class="seal__core"><strong>7</strong><span>dias de<br>garantia</span></div>
+      </div>
+      <div class="guarantee__copy">
+        <p class="eyebrow"><svg><use href="#i-heart"/></svg> Risco zero pra você</p>
+        <h3 class="h3">Teste por <em>7 dias.</em> Se não amar, devolvemos 100%.</h3>
+        <p class="lead">Entre, assista às aulas e coloque em prática. Se em até 7 dias você sentir que o curso não é pra você, é só pedir o reembolso e receber todo o valor de volta. Sem perguntas.</p>
+        <ul class="guarantee__pts" role="list">
+          <li><svg><use href="#i-check"/></svg>Reembolso integral</li>
+          <li><svg><use href="#i-check"/></svg>Sem burocracia</li>
+          <li><svg><use href="#i-check"/></svg>Direto pela Kiwify</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -440,11 +417,11 @@
 
 <footer class="footer">
   <div class="marquee marquee--foot" aria-hidden="true"><div class="marquee__track">
-    <span>Adrini Paz</span><i>✦</i><span>Automaquiagem</span><i>✦</i><span>Sua melhor versão</span><i>✦</i>
+    <span class="w-f">Adrini Paz</span><svg><use href="#i-sparkle"/></svg><span class="w-o">Automaquiagem</span><svg><use href="#i-sparkle"/></svg><span class="w-f">Sua melhor versão</span><svg><use href="#i-sparkle"/></svg><span class="w-o">Ouse</span><svg><use href="#i-sparkle"/></svg>
   </div></div>
   <div class="container footer__row">
-    <p>© 2026 Adrini Paz · Curso de Automaquiagem. Compra processada pela Kiwify.</p>
-    <p class="muted">Resultados variam de pessoa para pessoa. Imagens ilustrativas.</p>
+    <p>© 2026 Adrini Paz · Curso de Automaquiagem.</p>
+    <p class="muted">Resultados variam de pessoa para pessoa.</p>
   </div>
 </footer>
 
@@ -455,7 +432,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>

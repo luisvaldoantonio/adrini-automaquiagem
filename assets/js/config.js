@@ -52,6 +52,7 @@ window.SITE = {
     { q: "Como eu acesso as aulas?", a: "Logo após a confirmação do pagamento você recebe o acesso por e-mail e assiste pela área de membros da Kiwify, no celular ou no computador." },
     { q: "Quais são as formas de pagamento?", a: "Pix, boleto, cartão de crédito em até 12x (com acréscimo), dois cartões ou cartão + Pix, direto no checkout seguro da Kiwify." },
     { q: "Serve para o meu tom de pele?", a: "Sim. Você aprende a identificar o seu subtom e a escolher as cores e a base que valorizam o seu rosto." },
+    { q: "Tem garantia?", a: "Sim. Você tem 7 dias de garantia: se sentir que o curso não é pra você, pede o reembolso pela Kiwify e recebe 100% do valor de volta." },
     { q: "E se eu tiver dúvidas durante o curso?", a: "Você pode falar com a Adrini pelo Instagram @adrinipaz_." }
   ]
 };
