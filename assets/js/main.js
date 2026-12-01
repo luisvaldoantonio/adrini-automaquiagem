@@ -45,12 +45,18 @@
     <div class="qa__a"><p>${f.a}</p></div></div>`).join("");
 
   /* ---------- 2. Marquees: duplica conteúdo para loop contínuo ---------- */
-  $$(".marquee__track").forEach((t) => {
-    const html = t.innerHTML;
-    t.innerHTML = html.repeat(3);
-    t.innerHTML += t.innerHTML; // metade exata = loop sem emenda
-  });
-  $$(".reel__track").forEach((t) => (t.innerHTML += t.innerHTML));
+  // Repete só o necessário para cobrir a tela e depois duplica uma vez
+  // (camadas animadas largas demais falham na renderização do celular)
+  const fillTrack = (t) => {
+    const base = t.innerHTML;
+    let n = 1;
+    while (t.scrollWidth < innerWidth * 1.1 && n < 6) { t.insertAdjacentHTML("beforeend", base); n++; }
+    t.insertAdjacentHTML("beforeend", t.innerHTML); // metade exata = loop sem emenda
+    const speed = parseFloat(t.parentElement.dataset.speed) || 70; // px por segundo
+    t.style.setProperty("--dur", (t.scrollWidth / 2 / speed).toFixed(1) + "s");
+  };
+  $$(".marquee__track").forEach(fillTrack);
+  $$(".reel__track").forEach((t) => t.insertAdjacentHTML("beforeend", t.innerHTML));
 
   /* ---------- 3. Interações ---------- */
   // Dor: cards marcáveis
@@ -208,12 +214,6 @@
   // hero: vídeo afunda levemente ao rolar
   gsap.to(".vsl", { scale: 0.94, yPercent: 6, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
-  // faixa de títulos acompanha o scroll (além do loop contínuo)
-  $$(".marquee--words").forEach((m, i) => {
-    gsap.fromTo(m, { xPercent: i % 2 ? -6 : 6 }, { xPercent: i % 2 ? 6 : -6, ease: "none",
-      scrollTrigger: { trigger: ".words", start: "top bottom", end: "bottom top", scrub: true } });
-  });
-
   if (desktop) {
     // parallax da foto da Adrini
     $$("[data-parallax-img]").forEach((img) => {
@@ -233,7 +233,7 @@
     });
 
     // cards sobem ao entrar: estado inicial aplicado antes, só abaixo da dobra (sem piscar)
-    [".pillar", ".bento__item", ".includes li", ".qa"].forEach((sel) => {
+    [".pillar", ".who__list li", ".includes li", ".qa"].forEach((sel) => {
       const els = $$(sel).filter((e) => e.getBoundingClientRect().top > innerHeight);
       if (!els.length) return;
       gsap.set(els, { y: 40, opacity: 0 });

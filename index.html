@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Manrope:wght@400;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="preload" as="image" href="assets/img/adrini.webp">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -62,7 +62,7 @@
 
 <!-- ============ TOPBAR ============ -->
 <div class="topbar" role="note">
-  <div class="marquee marquee--top"><div class="marquee__track">
+  <div class="marquee marquee--top" data-speed="45"><div class="marquee__track">
     <span>Curso de automaquiagem com Adrini Paz</span><i>✦</i><span>Pele impecável</span><i>✦</i><span>Cores a seu favor</span><i>✦</i><span>12x de R$ 15,20</span><i>✦</i><span>Comece hoje, no seu ritmo</span><i>✦</i>
   </div></div>
 </div>
@@ -73,7 +73,6 @@
   <div class="hero__orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <div class="container hero__inner">
-    <p class="hero__badge"><svg><use href="#i-sparkle"/></svg> Curso de Automaquiagem <i></i> <em>Sua melhor versão</em></p>
     <h1 class="hero__title">Aprenda a se maquiar <em>sozinha</em> e se apaixone pelo <span class="u-line">espelho</span>.</h1>
     <p class="hero__sub">Aperte o play e descubra o passo a passo para uma pele impecável e cores a seu favor.</p>
 
@@ -111,11 +110,8 @@
 
 <!-- ============ 2. FAIXA DE TÍTULOS ============ -->
 <section class="words" aria-label="Destaques">
-  <div class="marquee marquee--words"><div class="marquee__track">
+  <div class="marquee marquee--words" data-speed="80"><div class="marquee__track">
     <span class="w-f">Pele impecável</span><svg><use href="#i-sparkle"/></svg><span class="w-o">Cores a seu favor</span><svg><use href="#i-sparkle"/></svg><span class="w-f">Autonomia</span><svg><use href="#i-sparkle"/></svg><span class="w-o">Sua melhor versão</span><svg><use href="#i-sparkle"/></svg>
-  </div></div>
-  <div class="marquee marquee--words marquee--rev"><div class="marquee__track">
-    <span class="w-o">Sem depender de ninguém</span><svg><use href="#i-sparkle"/></svg><span class="w-f">Do básico ao glam</span><svg><use href="#i-sparkle"/></svg><span class="w-o">Com as suas mãos</span><svg><use href="#i-sparkle"/></svg><span class="w-f">No seu espelho</span><svg><use href="#i-sparkle"/></svg>
   </div></div>
 </section>
 
@@ -236,23 +232,23 @@
 <!-- ============ 7. PARA QUEM É ============ -->
 <section class="who">
   <div class="container">
-    <div class="sec-head sec-head--center">
-      <p class="eyebrow"><svg><use href="#i-sparkle"/></svg> Para quem é</p>
-      <h2 class="h2">Esse curso é <em>pra você</em> que…</h2>
-    </div>
-    <div class="bento">
-      <article class="bento__item bento__item--img bento__a" data-clip>
-        <img src="assets/img/mirror.webp" alt="Mulher se maquiando no espelho de casa" loading="lazy">
-        <div class="bento__over"><svg><use href="#i-sun"/></svg><h3>Quer se arrumar sozinha para o dia a dia</h3></div>
-      </article>
-      <article class="bento__item bento__b"><span class="bento__icon"><svg><use href="#i-seedling"/></svg></span><h3>Nunca fez uma make e quer <em>começar do zero</em></h3></article>
-      <article class="bento__item bento__item--rose bento__c"><span class="bento__icon"><svg><use href="#i-eye"/></svg></span><h3>Já se maquia, mas sente que <em>falta algo</em></h3></article>
-      <article class="bento__item bento__item--img bento__d" data-clip>
-        <img src="assets/img/products-tray.webp" alt="Bandeja com produtos de maquiagem" loading="lazy">
-        <div class="bento__over"><svg><use href="#i-wallet"/></svg><h3>Cansou de gastar com produto errado</h3></div>
-      </article>
-      <article class="bento__item bento__item--dark bento__e"><span class="bento__icon"><svg><use href="#i-crown"/></svg></span><h3>Quer arrasar em festas e eventos <em>sem depender de ninguém</em></h3></article>
-      <article class="bento__item bento__f"><span class="bento__icon"><svg><use href="#i-heart"/></svg></span><h3>Quer se olhar no espelho e <em>se sentir linda</em></h3></article>
+    <div class="who__grid">
+      <div class="who__visual">
+        <figure class="who__img"><img src="assets/img/mirror.webp" alt="Mulher se maquiando no espelho de casa" width="900" height="600"></figure>
+        <div class="who__tag"><svg><use href="#i-heart"/></svg><span>Feito pra <em>você</em></span></div>
+      </div>
+      <div class="who__content">
+        <p class="eyebrow"><svg><use href="#i-sparkle"/></svg> Para quem é</p>
+        <h2 class="h2">Esse curso é <em>pra você</em> que…</h2>
+        <ul class="who__list" role="list">
+          <li><span class="who__ic"><svg><use href="#i-sun"/></svg></span><p>Quer se arrumar <b>sozinha</b> para o dia a dia</p></li>
+          <li><span class="who__ic"><svg><use href="#i-seedling"/></svg></span><p>Nunca fez uma make e quer <b>começar do zero</b></p></li>
+          <li><span class="who__ic"><svg><use href="#i-eye"/></svg></span><p>Já se maquia, mas sente que <b>falta algo</b></p></li>
+          <li><span class="who__ic"><svg><use href="#i-wallet"/></svg></span><p>Cansou de <b>gastar com produto errado</b></p></li>
+          <li><span class="who__ic"><svg><use href="#i-crown"/></svg></span><p>Quer arrasar em eventos <b>sem depender de ninguém</b></p></li>
+          <li><span class="who__ic"><svg><use href="#i-heart"/></svg></span><p>Quer se olhar no espelho e <b>se sentir linda</b></p></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -317,14 +313,11 @@
 <!-- ============ 10. GALERIA ============ -->
 <section class="gallery" aria-label="Inspirações">
   <div class="gallery__head container">
+    <p class="eyebrow"><svg><use href="#i-sparkle"/></svg> Inspirações</p>
     <h2 class="h2">Inspirações do que <em>você vai fazer</em></h2>
-    <a class="btn btn--ghost" href="#" data-instagram target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg> Ver no Instagram</a>
   </div>
   <div class="reel"><div class="reel__track">
-    <img src="assets/img/eye.webp" alt="" decoding="async"><img src="assets/img/lipstick-pink.webp" alt="" decoding="async"><img src="assets/img/freckles.webp" alt="" decoding="async"><img src="assets/img/blush.webp" alt="" decoding="async"><img src="assets/img/brush-apply.webp" alt="" decoding="async"><img src="assets/img/palette-macro.webp" alt="" decoding="async"><img src="assets/img/smile-mirror.webp" alt="" decoding="async">
-  </div></div>
-  <div class="reel reel--rev"><div class="reel__track">
-    <img src="assets/img/products-tray.webp" alt="" decoding="async"><img src="assets/img/eyeshadow.webp" alt="" decoding="async"><img src="assets/img/lips.webp" alt="" decoding="async"><img src="assets/img/brushes.webp" alt="" decoding="async"><img src="assets/img/skin-texture.webp" alt="" decoding="async"><img src="assets/img/powder-coral.webp" alt="" decoding="async"><img src="assets/img/compact.webp" alt="" decoding="async">
+    <img src="assets/img/thumbs/eye.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/lipstick-pink.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/freckles.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/blush.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/brush-apply.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/palette-macro.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/smile-mirror.webp" alt="" width="440" height="550">
   </div></div>
 </section>
 
@@ -432,7 +425,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="assets/js/config.js?v=2"></script>
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/config.js?v=3"></script>
+<script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
