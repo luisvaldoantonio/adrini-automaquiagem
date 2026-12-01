@@ -15,9 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Manrope:wght@400;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="preload" as="image" href="assets/img/adrini.webp">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 
@@ -292,35 +291,6 @@
   </div>
 </section>
 
-<!-- ============ 9. DEPOIMENTOS ============ -->
-<section class="proof">
-  <div class="container">
-    <div class="sec-head sec-head--center">
-      <p class="eyebrow eyebrow--light"><svg><use href="#i-star"/></svg> Quem já fez</p>
-      <h2 class="h2 h2--light">Elas aprenderam. <em>Você também pode.</em></h2>
-    </div>
-  </div>
-  <div class="swiper proof__swiper">
-    <div class="swiper-wrapper"><!-- via config --></div>
-  </div>
-  <div class="proof__nav container">
-    <button class="proof__btn proof__prev" type="button" aria-label="Anterior"><svg><use href="#i-arrow"/></svg></button>
-    <div class="proof__pag"></div>
-    <button class="proof__btn proof__next" type="button" aria-label="Próximo"><svg><use href="#i-arrow"/></svg></button>
-  </div>
-</section>
-
-<!-- ============ 10. GALERIA ============ -->
-<section class="gallery" aria-label="Inspirações">
-  <div class="gallery__head container">
-    <p class="eyebrow"><svg><use href="#i-sparkle"/></svg> Inspirações</p>
-    <h2 class="h2">Inspirações do que <em>você vai fazer</em></h2>
-  </div>
-  <div class="reel"><div class="reel__track">
-    <img src="assets/img/thumbs/eye.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/lipstick-pink.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/freckles.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/blush.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/brush-apply.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/palette-macro.webp" alt="" width="440" height="550"><img src="assets/img/thumbs/smile-mirror.webp" alt="" width="440" height="550">
-  </div></div>
-</section>
-
 <!-- ============ 11. OFERTA ============ -->
 <section class="offer" id="investimento">
   <div class="container">
@@ -360,10 +330,24 @@
 
     <!-- Garantia -->
     <div class="guarantee">
-      <div class="seal" aria-hidden="true">
-        <svg class="seal__ring" viewBox="0 0 200 200"><defs><path id="circ4" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
-          <text textLength="510" lengthAdjust="spacing"><textPath href="#circ4">GARANTIA INCONDICIONAL ✦ RISCO ZERO ✦ </textPath></text></svg>
-        <div class="seal__core"><strong>7</strong><span>dias de<br>garantia</span></div>
+      <div class="medal" aria-hidden="true">
+        <svg viewBox="0 0 220 250">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7CF"/><stop offset=".45" stop-color="#D8C3A8"/><stop offset="1" stop-color="#A88866"/></linearGradient>
+            <radialGradient id="mr" cx=".35" cy=".3"><stop offset="0" stop-color="#B04E5A"/><stop offset="1" stop-color="#6E2833"/></radialGradient>
+            <path id="marc" d="M52,100 a58,58 0 0,1 116,0"/>
+          </defs>
+          <path d="M70 160 L52 240 L78 226 L92 248 L106 170Z" fill="#8E3B46"/>
+          <path d="M150 160 L168 240 L142 226 L128 248 L114 170Z" fill="#6E2833"/>
+          <g fill="url(#mg)"><circle cx="196.0" cy="100.0" r="13"/><circle cx="193.1" cy="122.3" r="13"/><circle cx="184.5" cy="143.0" r="13"/><circle cx="170.8" cy="160.8" r="13"/><circle cx="153.0" cy="174.5" r="13"/><circle cx="132.3" cy="183.1" r="13"/><circle cx="110.0" cy="186.0" r="13"/><circle cx="87.7" cy="183.1" r="13"/><circle cx="67.0" cy="174.5" r="13"/><circle cx="49.2" cy="160.8" r="13"/><circle cx="35.5" cy="143.0" r="13"/><circle cx="26.9" cy="122.3" r="13"/><circle cx="24.0" cy="100.0" r="13"/><circle cx="26.9" cy="77.7" r="13"/><circle cx="35.5" cy="57.0" r="13"/><circle cx="49.2" cy="39.2" r="13"/><circle cx="67.0" cy="25.5" r="13"/><circle cx="87.7" cy="16.9" r="13"/><circle cx="110.0" cy="14.0" r="13"/><circle cx="132.3" cy="16.9" r="13"/><circle cx="153.0" cy="25.5" r="13"/><circle cx="170.8" cy="39.2" r="13"/><circle cx="184.5" cy="57.0" r="13"/><circle cx="193.1" cy="77.7" r="13"/><circle cx="110" cy="100" r="86"/></g>
+          <circle cx="110" cy="100" r="74" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="2 4"/>
+          <circle cx="110" cy="100" r="66" fill="url(#mr)"/>
+          <text font-family="Manrope" font-size="9.5" font-weight="800" letter-spacing="3" fill="#F3E3CB"><textPath href="#marc" startOffset="50%" text-anchor="middle">GARANTIA</textPath></text>
+          <text x="110" y="128" text-anchor="middle" font-family="Cormorant Garamond" font-size="78" font-weight="500" fill="#fff">7</text>
+          <text x="110" y="146" text-anchor="middle" font-family="Manrope" font-size="10" font-weight="800" letter-spacing="4" fill="#F3E3CB">DIAS</text>
+          <text x="80" y="104" text-anchor="middle" font-size="10" fill="#D8C3A8">✦</text><text x="140" y="104" text-anchor="middle" font-size="10" fill="#D8C3A8">✦</text>
+        </svg>
+        <span class="medal__shine"></span>
       </div>
       <div class="guarantee__copy">
         <p class="eyebrow"><svg><use href="#i-heart"/></svg> Risco zero pra você</p>
@@ -424,8 +408,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="assets/js/config.js?v=4"></script>
-<script src="assets/js/main.js?v=4"></script>
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>

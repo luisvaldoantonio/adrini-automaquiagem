@@ -38,7 +38,7 @@
       <div class="tcard__who"><span class="tcard__av">${t.initial}</span><span><b>${t.name}</b><small>Aluna do curso</small></span></div>
     </div>`);
   const print = `<div class="swiper-slide tcard tcard--print"><div class="phone"><i></i><i></i><i></i><i></i><i></i></div><small>Espaço para print real de aluna</small></div>`;
-  $(".proof .swiper-wrapper").innerHTML = [slides[0], print, slides[1], print, print].filter(Boolean).join("");
+  if ($(".proof")) $(".proof .swiper-wrapper").innerHTML = [slides[0], print, slides[1], print, print].filter(Boolean).join("");
 
   $(".faq__list").innerHTML = (S.faq || []).map((f) => `
     <div class="qa"><button class="qa__q" type="button" aria-expanded="false">${f.q}<span class="qa__ic">${icon("i-plus")}</span></button>
@@ -128,7 +128,7 @@
   });
 
   // Swiper
-  if (window.Swiper) {
+  if (window.Swiper && $(".proof__swiper")) {
     new Swiper(".proof__swiper", {
       slidesPerView: 1.08, spaceBetween: 16, grabCursor: true, loop: true, speed: 700,
       autoplay: reduce ? false : { delay: 4200, disableOnInteraction: false },

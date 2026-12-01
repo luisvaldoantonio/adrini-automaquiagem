@@ -528,3 +528,9 @@ em{font-style:italic}
 .words{padding:clamp(40px,5vw,70px) 0 0}
 .pain{padding-top:clamp(40px,5vw,80px)}
 .who{padding-top:clamp(60px,7vw,110px)}
+
+/* v5 — medalha de garantia */
+.medal{position:relative;width:clamp(170px,17vw,220px);filter:drop-shadow(0 26px 40px rgba(0,0,0,.5));animation:bob 6s ease-in-out infinite}
+.medal svg{width:100%;height:auto;stroke:none}
+.medal__shine{position:absolute;left:11%;top:2%;width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:none}
+.medal__shine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
